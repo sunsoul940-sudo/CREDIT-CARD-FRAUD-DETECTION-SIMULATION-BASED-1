@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Fraud Detection Dashboard</title>
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <img src="../static/images/logo.png">
+        </div>
+        <ul class="menu">
+            <li class="menu-item active" id="menu-home" onclick="openPage('home')">🏠 Home</li>
+            <li class="menu-item" id="menu-add_card" onclick="openPage('add_card')">💳 Add Card</li>
+            <li class="menu-item" id="menu-transaction_simulation" onclick="openPage('transaction_simulation')">💰 Transaction</li>
+            <li class="menu-item" id="menu-ai_fraud_detection" onclick="openPage('ai_fraud_detection')">🤖 AI Detection</li>
+            <li class="menu-item" id="menu-fraud_prediction" onclick="openPage('fraud_prediction')">📊 Fraud Prediction</li>
+            <li class="menu-item" id="menu-risk_score" onclick="openPage('risk_score')">⚠ Risk Score</li>
+            <li class="menu-item" id="fraudAlertMenu" onclick="openPage('fraud_alert')">🚨 Fraud Alert</li>
+            <li class="menu-item" id="analyticsMenu" onclick="openPage('dashboard_analytics')">📈 Analytics</li>
+            <li class="menu-item" id="settingsMenu" onclick="openPage('settings')">⚙ Settings</li>
+
+            {% if role == "admin" %}
+            <li class="menu-item" id="userManagementMenu" onclick="openPage('user_management')">👥 User Management</li>
+            {% endif %}
+
+            <li class="menu-item" id="menu-more" onclick="openPage('more')">➕ More</li>
+            <li onclick="logoutUser()" style="cursor: pointer; padding: 10px 20px; list-style: none;">🚪 Logout</li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="top-profile">
+<div class="profile-info" onclick="openProfileModal()">
+    <img src="../static/images/user.png" id="profileImage" class="profile-pic">
+    <div>
+        <h3 id="profileName">{{ session.get('username', 'User') }}</h3>
+        <p class="admin-text" id="roleText">
+            {% if session.get('role') == "admin" %}AI Security Admin{% else %}Normal User{% endif %}
+        </p>
+    </div>
+</div>
+            <button class="top-logout-btn" onclick="logoutUser()">Logout</button>
+        </div>
+
+        <div class="live-status">
+            <div class="status-box">🟢 AI SYSTEM ACTIVE</div>
+            <div class="clock-box" id="liveClock"></div>
+        </div>
+
+        <div id="dashboardContent">
+            <h1 class="dashboard-title">Credit Card Fraud Detection</h1>
+            <p class="subtitle">Simulation Based AI Fraud Detection Dashboard</p>
+
+            <div class="cards">
+                <div class="card" onclick="showTransactions()">
+                    <h2>Total Transactions</h2>
+                    <p id="totalTransaction">0</p>
+                </div>
+                <div class="card" onclick="showFraudTransactions()">
+                    <h2>Fraud Alerts</h2>
+                    <p id="fraudCount">0</p>
+                </div>
+                <div class="card">
+                    <h2>Risk Score</h2>
+                    <p id="riskScore">0%</p>
+                    <span id="riskLevel">LOW RISK</span>
+                </div>
+                <div class="card">
+                    <h2>AI Accuracy</h2>
+                    <p>98%</p>
+                </div>
+            </div>
+
+            <div class="quick-buttons">
+                <button class="quick-btn" onclick="addDemoTransaction()">Add Demo Transaction</button>
+                <button class="quick-btn" onclick="showTransactions()">Show Transactions</button>
+                <button class="quick-btn" onclick="clearTransactions()">Clear Data</button>
+            </div>
+
+            <div class="alert-box" id="fraudAlertBox">✅ System Secure No Fraud Activity</div>
+
+            <div class="table-section" id="transactionTable">
+                <h2 class="table-title">All Transactions Details</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Card</th>
+                            <th>Card Type</th>
+                            <th>Amount</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="pageContent" style="display:none;"></div>
+    </div>
+
+    <div class="profile-modal" id="profileModal" style="display: none; position: fixed; z-index: 1000; background: #111; border: 1px solid #00ffcc; padding: 25px; border-radius: 8px; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+        <h2>Edit Profile</h2>
+        <input type="text" id="newUsername" placeholder="Enter New Username" style="display:block; margin-bottom:10px; padding:8px; width:100%;">
+        <input type="file" id="newProfileImage" style="display:block; margin-bottom:15px;">
+        <button onclick="saveProfile()" style="background:#00ffcc; color:#111; border:none; padding:8px 12px; cursor:pointer; font-weight:bold;">Save Changes</button>
+        <button onclick="closeProfileModal()" style="background:#444; color:#fff; border:none; padding:8px 12px; cursor:pointer; margin-left:10px;">Close</button>
+    </div>
+
+    <script src="../static/js/dashboard.js"></script>
+    <script>
+        let userRole = "{{ role }}";
+
+        if(userRole === "user"){
+            let menu = document.getElementById("userManagementMenu");
+            if(menu) { menu.style.display = "none"; }
+            document.getElementById("roleText").innerHTML = "Normal User";
+        } else if(userRole === "admin"){
+            let menu = document.getElementById("userManagementMenu");
+            if(menu) { menu.style.display = "block"; }
+            document.getElementById("roleText").innerHTML = "AI Security Admin";
+        }
+    </script>
+</body>
+</html>

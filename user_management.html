@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+User Management
+</title>
+
+<link rel="stylesheet"
+href="../static/css/user_management.css">
+
+</head>
+
+<body>
+
+<div class="user-management-page">
+
+    <!-- TOP -->
+
+    <div class="top-section">
+
+        <img src="../static/images/logo.png"
+        class="small-user-logo">
+
+        <div class="top-buttons">
+
+            <button onclick="goBack()"
+            class="top-btn">
+
+                ← Back
+
+            </button>
+
+            <button onclick="logoutUser()"
+            class="top-btn">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- TITLE -->
+
+    <h1 class="user-title">
+
+        User Management
+
+    </h1>
+
+    <p class="user-subtitle">
+
+        Manage System Users & Fraud Access
+
+    </p>
+
+    <!-- STATS -->
+
+    <div class="stats-box">
+
+        <div class="single-stat">
+
+            <h2 id="totalUsers">
+                0
+            </h2>
+
+            <p>
+                Total Users
+            </p>
+
+        </div>
+
+        <div class="single-stat">
+
+            <h2 id="activeUsers">
+                0
+            </h2>
+
+            <p>
+                Active Users
+            </p>
+
+        </div>
+
+        <div class="single-stat">
+
+            <h2 id="blockedUsers">
+                0
+            </h2>
+
+            <p>
+                Blocked Users
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+
+    <div class="user-top-actions">
+
+        <input type="text"
+        placeholder="Search users..."
+        class="search-box"
+        id="searchInput"
+        onkeyup="searchUsers()">
+
+        <button class="add-user-btn"
+        onclick="openAddUserModal()">
+
+            + Add User
+
+        </button>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-wrapper">
+
+    <table class="user-table"
+    id="userTable">
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Name</th>
+
+            <th>Email</th>
+
+            <th>Status</th>
+
+            <th>Role</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody id="tableBody">
+
+        </tbody>
+
+    </table>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div id="addUserModal"
+class="add-user-modal">
+
+    <div class="add-user-box">
+
+        <span class="close-btn"
+        onclick="closeAddUserModal()">
+
+            ×
+
+        </span>
+
+        <h2 id="modalTitle">
+
+            Add New User
+
+        </h2>
+
+        <input type="text"
+        id="userName"
+        placeholder="Enter Name">
+
+        <input type="email"
+        id="userEmail"
+        placeholder="Enter Email">
+
+        <select id="userStatus">
+
+            <option>
+                Active
+            </option>
+
+            <option>
+                Blocked
+            </option>
+
+        </select>
+
+        <select id="userRole">
+
+    <option>
+        admin
+    </option>
+
+    <option>
+        user
+    </option>
+
+</select>
+
+        <button onclick="saveUser()"
+        class="save-user-btn">
+
+            Save User
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="../static/js/user_management.js">
+
+</script>
+
+</body>
+
+</html>

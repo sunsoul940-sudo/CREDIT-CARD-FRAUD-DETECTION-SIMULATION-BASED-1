@@ -1,0 +1,476 @@
+/* =========================
+GLOBAL
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+/* =========================
+BODY
+========================= */
+
+body{
+
+background:
+linear-gradient(
+rgba(0,0,0,0.75),
+rgba(0,0,0,0.75)
+),
+url("../images/bg.jpg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:30px;
+}
+
+/* =========================
+MAIN CONTAINER
+========================= */
+
+.simulation-container{
+
+width:760px;
+
+background:rgba(0,0,0,0.82);
+
+border:2px solid cyan;
+
+border-radius:30px;
+
+padding:35px;
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 0 30px cyan;
+
+color:white;
+
+text-align:center;
+}
+
+/* =========================
+TOP SECTION
+========================= */
+
+.simulation-top{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:flex-start;
+
+margin-bottom:25px;
+}
+
+/* =========================
+LOGO
+========================= */
+
+.simulation-logo-big{
+
+width:90px;
+height:90px;
+
+border-radius:18px;
+
+box-shadow:0 0 18px cyan;
+}
+
+/* =========================
+RIGHT BUTTONS
+========================= */
+
+.right-buttons{
+
+display:flex;
+
+flex-direction:column;
+
+gap:12px;
+}
+
+/* =========================
+TOP BUTTONS
+========================= */
+
+.top-btn{
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:15px;
+
+background:linear-gradient(
+45deg,
+#00cfff,
+#00e5ff
+);
+
+color:white;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+box-shadow:0 0 18px cyan;
+
+transition:0.3s;
+}
+
+.top-btn:hover{
+
+background:cyan;
+
+color:black;
+
+transform:scale(1.05);
+}
+
+/* =========================
+TITLE
+========================= */
+
+h1{
+
+font-size:62px;
+
+color:#00e5ff;
+
+text-shadow:0 0 20px cyan;
+
+margin-bottom:15px;
+}
+
+/* =========================
+SUBTEXT
+========================= */
+
+.sub-text{
+
+font-size:24px;
+
+margin-bottom:25px;
+}
+
+/* =========================
+TIMER
+========================= */
+
+.timer-text{
+
+font-size:22px;
+
+color:orange;
+
+margin-bottom:20px;
+
+font-weight:bold;
+
+text-shadow:0 0 12px orange;
+}
+
+/* =========================
+LIVE BOX
+========================= */
+
+.ai-live-box{
+
+margin-bottom:25px;
+
+padding:15px;
+
+border-radius:15px;
+
+background:rgba(0,255,0,0.1);
+
+border:1px solid lime;
+
+font-size:20px;
+
+font-weight:bold;
+
+color:lime;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:12px;
+}
+
+/* =========================
+LIVE DOT
+========================= */
+
+.live-dot{
+
+width:15px;
+height:15px;
+
+border-radius:50%;
+
+background:lime;
+
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+
+0%{
+opacity:1;
+}
+
+50%{
+opacity:0.3;
+}
+
+100%{
+opacity:1;
+}
+
+}
+
+/* =========================
+RESULT BOX
+========================= */
+
+.transaction-result{
+
+padding:30px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,0.06);
+
+border:2px solid cyan;
+
+min-height:360px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* =========================
+DEFAULT TEXT
+========================= */
+
+.default-text{
+
+font-size:24px;
+
+line-height:40px;
+}
+
+/* =========================
+RESULT BOX CONTENT
+========================= */
+
+.result-box h2{
+
+font-size:42px;
+
+margin-bottom:25px;
+
+color:#00e5ff;
+
+text-shadow:0 0 15px cyan;
+}
+
+.result-box p{
+
+font-size:22px;
+
+margin:14px 0;
+}
+
+/* =========================
+STATUS
+========================= */
+
+.safe{
+
+color:lime;
+
+font-size:34px;
+
+font-weight:bold;
+
+text-shadow:0 0 12px lime;
+}
+
+.high{
+
+color:red;
+
+font-size:34px;
+
+font-weight:bold;
+
+text-shadow:0 0 12px red;
+}
+
+.medium{
+
+color:orange;
+
+font-size:34px;
+
+font-weight:bold;
+
+text-shadow:0 0 12px orange;
+}
+
+/* =========================
+BUTTON
+========================= */
+
+.simulate-btn{
+
+width:100%;
+
+margin-top:30px;
+
+padding:20px;
+
+border:none;
+
+border-radius:18px;
+
+background:linear-gradient(
+45deg,
+#00cfff,
+#00e5ff
+);
+
+color:white;
+
+font-size:24px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+box-shadow:0 0 18px cyan;
+
+transition:0.3s;
+}
+
+.simulate-btn:hover{
+
+background:cyan;
+
+color:black;
+
+transform:scale(1.03);
+}
+
+/* =========================
+LOADER
+========================= */
+
+.loading-box p{
+
+font-size:24px;
+
+margin-top:20px;
+}
+
+.loader{
+
+width:70px;
+height:70px;
+
+border:8px solid rgba(255,255,255,0.2);
+
+border-top:8px solid cyan;
+
+border-radius:50%;
+
+animation:spin 1s linear infinite;
+
+margin:auto;
+}
+
+@keyframes spin{
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:768px){
+
+.simulation-container{
+
+width:95%;
+
+padding:25px;
+}
+
+.simulation-top{
+
+flex-direction:column;
+
+gap:20px;
+}
+
+.right-buttons{
+
+width:100%;
+}
+
+.top-btn{
+
+width:100%;
+}
+
+h1{
+
+font-size:42px;
+}
+
+.sub-text{
+
+font-size:18px;
+}
+
+.result-box h2{
+
+font-size:30px;
+}
+
+.result-box p{
+
+font-size:18px;
+}
+
+.default-text{
+
+font-size:18px;
+}
+
+}

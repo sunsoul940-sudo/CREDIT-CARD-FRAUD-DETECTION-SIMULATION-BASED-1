@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+OTP Verification
+</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/responsive.css') }}">
+
+</head>
+
+<body>
+
+<div class="forgot-container">
+
+<div class="top-header">
+
+<img src="{{ url_for('static', filename='images/logo.png') }}"
+class="logo">
+
+<div class="title-area">
+
+<h1>
+OTP Verification
+</h1>
+
+<p class="subtitle">
+Enter OTP Sent To Your Email
+</p>
+
+</div>
+
+</div>
+
+<form method="POST"
+action="/verify_otp">
+
+<input
+type="hidden"
+name="email"
+value="{{ email }}">
+
+<div class="input-box">
+
+<label>
+Email
+</label>
+
+<input
+type="email"
+value="{{ email }}"
+readonly>
+
+</div>
+
+<div class="input-box">
+
+<label>
+OTP
+</label>
+
+<input
+type="text"
+name="otp"
+placeholder="Enter OTP"
+required>
+{% if error %}
+
+<div class="error-box">
+
+{{ error }}
+
+</div>
+
+{% endif %}
+
+<button
+type="submit"
+class="login-btn">
+
+Verify OTP
+
+</button>
+
+</div>
+
+<div id="timer"
+style="
+color:#00ffff;
+font-size:20px;
+font-weight:bold;
+margin-bottom:15px;
+">
+
+05:00
+
+</div>
+
+
+
+</form>
+
+<div class="signin-text">
+
+<a href="/login">
+
+← Back To Login
+
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+let timeLeft = 300;
+
+let timer = document.getElementById("timer");
+
+let countdown = setInterval(function(){
+
+let minutes =
+Math.floor(timeLeft / 60);
+
+let seconds =
+timeLeft % 60;
+
+timer.innerHTML =
+String(minutes).padStart(2,'0')
++
+":"
++
+String(seconds).padStart(2,'0');
+
+timeLeft--;
+
+if(timeLeft < 0){
+
+clearInterval(countdown);
+
+timer.innerHTML =
+"OTP Expired";
+
+timer.style.color =
+"red";
+
+}
+
+},1000);
+
+</script>
+
+</body>
+
+</html>

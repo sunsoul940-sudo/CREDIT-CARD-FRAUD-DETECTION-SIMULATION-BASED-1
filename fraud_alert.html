@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Fraud Alert System
+</title>
+
+<link rel="stylesheet"
+href="../static/css/fraud_alert.css">
+
+<link rel="stylesheet"
+href="../static/css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="main-box">
+
+<!-- TOP -->
+
+<div class="top-bar">
+
+<div class="logo">
+
+<img src="../static/images/logo.png">
+
+<h2>
+Detect Fraud
+</h2>
+
+</div>
+
+<div class="right-buttons">
+
+<button class="top-btn"
+onclick="openDashboard()">
+
+← Back
+
+</button>
+
+<button class="top-btn"
+onclick="logoutUser()">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+<!-- HEADING -->
+
+<h1 class="heading">
+FRAUD ALERT SYSTEM
+</h1>
+
+<!-- LIVE STATUS -->
+
+<div class="live-status">
+
+<div class="live-box">
+
+<h3>
+Total Alerts
+</h3>
+
+<p id="totalAlerts">
+0
+</p>
+
+</div>
+
+<div class="live-box">
+
+<h3>
+High Risk
+</h3>
+
+<p id="highRiskCount">
+0
+</p>
+
+</div>
+
+<div class="live-box">
+
+<h3>
+SMS Alerts
+</h3>
+
+<p id="smsCount">
+0
+</p>
+
+</div>
+
+</div>
+
+<!-- ALERT -->
+
+<div id="alertBox"
+class="alert-box">
+
+<h3 id="alertHeading">
+
+⚠ Suspicious Transaction Detected
+
+</h3>
+
+<p id="alertMessage">
+
+AI Fraud Detection System Found Risky Activity
+
+</p>
+
+</div>
+
+<!-- DETAILS -->
+
+<div class="details-box">
+
+<h3>
+Transaction Details
+</h3>
+
+<div class="detail">
+<span>Transaction ID:</span>
+<span id="txnID">-</span>
+</div>
+
+<div class="detail">
+<span>Card:</span>
+<span id="cardNumber">-</span>
+</div>
+
+<div class="detail">
+<span>Card Type:</span>
+<span id="cardType">-</span>
+</div>
+
+<div class="detail">
+<span>Amount:</span>
+<span id="amount">-</span>
+</div>
+
+<div class="detail">
+<span>Location:</span>
+<span id="location">-</span>
+</div>
+
+<div class="detail">
+<span>Transaction Time:</span>
+<span id="time">-</span>
+</div>
+
+<div class="detail">
+<span>Fraud Probability:</span>
+<span id="probability">-</span>
+</div>
+
+<div class="detail">
+<span>Risk Level:</span>
+<span id="riskLevel">-</span>
+</div>
+
+<div class="detail">
+<span>Status:</span>
+<span id="status">-</span>
+</div>
+
+<div class="detail">
+<span>AI Recommendation:</span>
+<span id="recommendation">-</span>
+</div>
+
+<div class="detail">
+<span>Phone Alert:</span>
+<span id="smsStatus">
+
+Pending
+
+</span>
+</div>
+
+<div class="detail">
+<span>Email Alert:</span>
+<span id="emailStatus">
+
+Pending
+
+</span>
+</div>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="button-group">
+
+<button class="action-btn"
+onclick="sendSMS()">
+
+Send SMS
+
+</button>
+
+<button class="action-btn"
+onclick="sendEmail()">
+
+Send Email
+
+</button>
+
+<button class="action-btn"
+onclick="blockCard()">
+
+Block Card
+
+</button>
+
+<button class="action-btn"
+onclick="markSafe()">
+
+Mark Safe
+
+</button>
+
+<button class="action-btn"
+onclick="printAlert()">
+
+Print Alert
+
+</button>
+
+<button class="clear-btn"
+onclick="clearAlerts()">
+
+Clear Alerts
+
+</button>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="table-box">
+
+<h3>
+Notification History
+</h3>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Transaction</th>
+<th>Title</th>
+<th>Message</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody id="notificationTable">
+
+</tbody>
+</table>
+
+</div>
+
+</div>
+
+<script src="../static/js/fraud_alert.js"></script>
+
+</body>
+</html>

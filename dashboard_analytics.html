@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Analytics</title>
+
+<link rel="stylesheet"
+href="../static/css/dashboard_analytics.css">
+
+<link rel="stylesheet"
+href="../static/css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="analytics-container">
+
+<!-- TOP BAR -->
+
+<div class="top-bar">
+
+<img src="../static/images/logo.png"
+class="analytics-logo">
+
+<div class="right-buttons">
+
+<button onclick="goBack()"
+class="top-btn">
+
+← Back
+
+</button>
+
+<button onclick="logoutUser()"
+class="top-btn">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+<!-- TITLE -->
+
+<h1 class="analytics-title">
+Analytics Dashboard
+</h1>
+
+<p class="analytics-subtitle">
+AI Based Fraud Detection Analytics & Reports
+</p>
+
+<!-- TOP CARDS -->
+
+<div class="analytics-cards">
+
+<div class="analytics-card">
+
+<h2>Total Transactions</h2>
+
+<p id="totalTransactions">0</p>
+
+<button onclick="fetchDashboardAnalytics()">
+Refresh
+</button>
+
+</div>
+
+<div class="analytics-card">
+
+<h2>Fraud Alerts</h2>
+
+<p id="fraudAlerts">0</p>
+
+<button onclick="fetchDashboardAnalytics()">
+Refresh
+</button>
+
+</div>
+
+<div class="analytics-card">
+
+<h2>Risk Score</h2>
+
+<p id="riskScore">0%</p>
+
+<button onclick="fetchDashboardAnalytics()">
+Refresh
+</button>
+
+</div>
+
+<div class="analytics-card">
+
+<h2>AI Accuracy</h2>
+
+<p id="aiAccuracy">96%</p>
+
+<button onclick="fetchDashboardAnalytics()">
+Refresh
+</button>
+</div>
+
+</div>
+
+<!-- CHART GRID -->
+
+<div class="chart-grid">
+
+<!-- BAR CHART -->
+
+<div class="chart-box">
+
+<h2>Fraud Transactions</h2>
+
+<div class="bar-chart">
+
+<div class="bar-item">
+<div class="bar bar1"></div>
+<span>Mon</span>
+</div>
+
+<div class="bar-item">
+<div class="bar bar2"></div>
+<span>Tue</span>
+</div>
+
+<div class="bar-item">
+<div class="bar bar3"></div>
+<span>Wed</span>
+</div>
+
+<div class="bar-item">
+<div class="bar bar4"></div>
+<span>Thu</span>
+</div>
+
+<div class="bar-item">
+<div class="bar bar5"></div>
+<span>Fri</span>
+</div>
+
+<div class="bar-item">
+<div class="bar bar6"></div>
+<span>Sat</span>
+</div>
+
+</div>
+
+<button onclick="refreshChart()">
+Refresh Chart
+</button>
+
+</div>
+
+<!-- PIE CHART -->
+
+<div class="chart-box">
+
+<h2>Fraud Detection Ratio</h2>
+
+<div class="pie-chart"></div>
+
+<div class="chart-info">
+
+<p id="safeText">
+Safe Transactions - 100%
+</p>
+
+<p id="fraudText">
+Fraud Transactions - 0%
+</p>
+
+</div>
+
+<button onclick="showReport()">
+Generate Report
+</button>
+
+</div>
+
+<!-- MONTHLY ANALYSIS -->
+
+<div class="chart-box full-width">
+
+<h2>Monthly Fraud Analysis</h2>
+
+<div class="line-chart">
+
+<div class="line line1"></div>
+<div class="line line2"></div>
+<div class="line line3"></div>
+<div class="line line4"></div>
+<div class="line line5"></div>
+<div class="line line6"></div>
+<div class="line line7"></div>
+<div class="line line8"></div>
+<div class="line line9"></div>
+<div class="line line10"></div>
+<div class="line line11"></div>
+<div class="line line12"></div>
+
+</div>
+
+<div class="months">
+
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span>Apr</span>
+<span>May</span>
+<span>Jun</span>
+<span>Jul</span>
+<span>Aug</span>
+<span>Sep</span>
+<span>Oct</span>
+<span>Nov</span>
+<span>Dec</span>
+
+</div>
+
+<div class="analytics-buttons">
+
+<button onclick="monthlyAnalysis()">
+Run AI Analysis
+</button>
+
+<button onclick="clearAnalytics()"
+class="clear-btn">
+
+Clear Analytics
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../static/js/dashboard_analytics.js"></script>
+
+</body>
+
+</html>

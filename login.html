@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/responsive.css">
+
+    <style>
+        /* Password wrapper to position the eye icon absolutely inside it */
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding-right: 45px; /* Space for the icon inside the input */
+            box-sizing: border-box;
+        }
+
+        /* Eye Icon Button Style */
+        .toggle-password-btn {
+            position: absolute;
+            right: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ffcc; /* Neon cyan color matching your dashboard theme */
+            opacity: 0.7;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .toggle-password-btn:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .toggle-password-btn:focus {
+            outline: none;
+        }
+
+        .toggle-password-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <form method="POST" action="/login" autocomplete="off">
+
+            <div class="top-header">
+                <img src="../static/images/logo.png" class="logo">
+                <div class="title-area">
+                    <h1>Login</h1>
+                    <p class="subtitle">Simulation Based Credit Card Fraud Detection Dashboard</p>
+                </div>
+            </div>
+
+            <div class="role-box">
+                <button type="button" class="role-btn active" id="userBtn" onclick="selectRole('user')">User</button>
+                <button type="button" class="role-btn" id="adminBtn" onclick="selectRole('admin')">Admin</button>
+            </div>
+
+            <div class="input-box">
+                <label id="usernameLabel">Username</label>
+                <input type="text" name="username" id="usernameInput" placeholder="Enter Username" required autocomplete="off">
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input type="password" name="password" id="passwordInput" placeholder="Enter Password" required autocomplete="new-password">
+                    <button type="button" id="togglePassword" class="toggle-password-btn" title="Toggle Password Visibility">
+                        <svg id="eyeIcon" viewBox="0 0 24 24">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="login-options">
+                <div>
+                    <input type="checkbox">
+                    <span>Remember Me</span>
+                </div>
+                <a href="/forgot_password">Forgot Password?</a>
+            </div>
+
+            {% if error %}
+            <div style="
+                color: #ff4d4d; 
+                background: rgba(255, 77, 77, 0.1); 
+                border: 1px solid rgba(255, 77, 77, 0.5); 
+                padding: 10px; 
+                border-radius: 8px; 
+                text-align: center; 
+                font-size: 14px; 
+                margin-bottom: 15px;
+                font-weight: bold;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+            ">
+                <span>⚠️</span> {{ error }}
+            </div>
+            {% endif %}
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <div class="demo-box">
+            <h3>Demo Accounts</h3>
+            <p><b>User:</b> user@gmail.com / user123</p>
+            <p><b>Admin:</b> admin@gmail.com / admin123</p>
+        </div>
+
+        <div class="signin-text">
+            Don’t have an account? &nbsp;&nbsp;
+            <a href="/register">Sign Up</a>
+        </div>
+
+        <div class="signin-text">
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================
+        SHOW / HIDE PASSWORD FUNCTIONALITY
+        ========================================= */
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('passwordInput');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        // SVG Path for Eye Open (Dekhne ke liye)
+        const eyeOpenPath = "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z";
+        
+        // SVG Path for Eye Closed (Steric/Dots dikhane ke liye)
+        const eyeClosedPath = "M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.82l2.92 2.92c1.51-1.39 2.7-3.13 3.44-5.04-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.01-.17c0-1.66-1.34-3-3-3l-.16.02z";
+
+        togglePassword.addEventListener('click', function () {
+            // Check current input type
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Icon shape badalna
+            if (type === 'text') {
+                eyeIcon.innerHTML = `<path d="${eyeClosedPath}"/>`;
+            } else {
+                eyeIcon.innerHTML = `<path d="${eyeOpenPath}"/>`;
+            }
+        });
+
+
+        /* =========================
+        CURRENT ROLE
+        ========================= */
+        let currentRole = "user";
+
+        /* =========================
+        ROLE CHANGE
+        ========================= */
+        function selectRole(role){
+            currentRole = role;
+            let userBtn = document.getElementById("userBtn");
+            let adminBtn = document.getElementById("adminBtn");
+            let usernameInput = document.getElementById("usernameInput");
+            let usernameLabel = document.getElementById("usernameLabel");
+
+            /* USER */
+            if(role == "user"){
+                userBtn.classList.add("active");
+                adminBtn.classList.remove("active");
+                usernameLabel.innerHTML = "Username";
+                usernameInput.placeholder = "Enter Username";
+            }
+            /* ADMIN */
+            else{
+                adminBtn.classList.add("active");
+                userBtn.classList.remove("active");
+                usernameLabel.innerHTML = "Admin Name";
+                usernameInput.placeholder = "Enter Admin Name";
+            }
+        }
+    </script>
+</body>
+</html>

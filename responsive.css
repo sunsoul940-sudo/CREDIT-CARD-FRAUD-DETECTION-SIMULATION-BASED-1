@@ -1,0 +1,461 @@
+/* =========================
+TABLET RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+/* SIDEBAR */
+
+.sidebar{
+
+width:90px;
+
+}
+
+/* MAIN CONTENT */
+
+.main-content{
+
+margin-left:90px;
+
+padding:20px;
+
+}
+
+/* DASHBOARD TITLE */
+
+.dashboard-title{
+
+font-size:40px;
+
+}
+
+/* CARDS */
+
+.cards{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:20px;
+
+}
+
+/* BUTTONS */
+
+.quick-buttons{
+
+flex-wrap:wrap;
+
+gap:15px;
+
+}
+
+/* TABLE */
+
+.table-section{
+
+overflow-x:auto;
+
+}
+
+}
+
+/* =========================
+MOBILE RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+/* BODY */
+
+body{
+
+flex-direction:column;
+
+overflow-x:hidden;
+
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+width:100%;
+
+height:auto;
+
+position:relative;
+
+padding:15px;
+
+}
+
+/* MENU */
+
+.menu{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:10px;
+
+}
+
+/* MENU ITEMS */
+
+.menu li{
+
+font-size:14px;
+
+padding:10px 12px;
+
+}
+
+/* MAIN CONTENT */
+
+.main-content{
+
+margin-left:0;
+
+width:100%;
+
+padding:15px;
+
+}
+
+/* TOP PROFILE */
+
+.top-profile{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+/* PROFILE INFO */
+
+.profile-info{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+/* TITLES */
+
+.dashboard-title{
+
+font-size:28px;
+
+text-align:center;
+
+}
+
+.subtitle{
+
+font-size:16px;
+
+text-align:center;
+
+}
+
+/* CARDS */
+
+.cards{
+
+display:grid;
+
+grid-template-columns:1fr;
+
+gap:15px;
+
+}
+
+/* CARD */
+
+.card{
+
+width:100%;
+
+}
+
+/* BUTTON GROUP */
+
+.button-group{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+/* QUICK BUTTONS */
+
+.quick-buttons{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+/* BUTTONS */
+
+.quick-btn,
+.simulate-btn,
+.clear-btn,
+.save-btn,
+.login-btn{
+
+width:100%;
+
+font-size:16px;
+
+}
+
+/* TABLE */
+
+.table-section{
+
+overflow-x:auto;
+
+}
+
+table{
+
+width:700px;
+
+}
+
+/* RESULT BOX */
+
+.result-box{
+
+padding:20px;
+
+}
+
+.result-box h2{
+
+font-size:28px;
+
+}
+
+.result-box p{
+
+font-size:16px;
+
+}
+
+/* LOGIN CONTAINER */
+
+.login-container{
+
+width:95%;
+
+padding:20px;
+
+}
+
+/* SIMULATION CONTAINER */
+
+.simulation-container{
+
+width:95%;
+
+padding:20px;
+
+}
+
+/* SETTINGS */
+
+.settings-container{
+
+width:95%;
+
+padding:20px;
+
+}
+
+/* USER MANAGEMENT */
+
+.user-management-container{
+
+width:95%;
+
+overflow-x:auto;
+
+}
+
+/* ALERT BOX */
+
+.alert-box{
+
+font-size:16px;
+
+padding:15px;
+
+}
+
+/* INPUTS */
+
+input,
+select,
+textarea{
+
+width:100%;
+
+}
+
+/* MODAL */
+
+.profile-modal{
+
+width:95%;
+
+left:2.5%;
+
+}
+
+/* LOGO */
+
+.logo img,
+.simulation-logo-big{
+
+width:70px;
+
+height:70px;
+
+}
+
+/* PROFILE IMAGE */
+
+.profile-pic{
+
+width:70px;
+
+height:70px;
+
+}
+
+/* HEADINGS */
+
+h1{
+
+font-size:32px;
+
+}
+
+h2{
+
+font-size:24px;
+
+}
+
+}
+
+/* =========================
+SMALL MOBILE
+========================= */
+
+@media(max-width:480px){
+
+/* TITLE */
+
+.dashboard-title{
+
+font-size:22px;
+
+}
+
+/* CARD TEXT */
+
+.card h2{
+
+font-size:18px;
+
+}
+
+.card p{
+
+font-size:22px;
+
+}
+
+/* BUTTONS */
+
+.quick-btn,
+.simulate-btn,
+.clear-btn,
+.save-btn,
+.login-btn{
+
+font-size:14px;
+
+padding:12px;
+
+}
+
+/* MENU */
+
+.menu li{
+
+font-size:12px;
+
+padding:8px;
+
+}
+
+/* RESULT */
+
+.result-box p{
+
+font-size:14px;
+
+}
+
+/* ALERT */
+
+.alert-box{
+
+font-size:14px;
+
+}
+
+/* PROFILE IMAGE */
+
+.profile-pic{
+
+width:60px;
+
+height:60px;
+
+}
+
+/* LOGO */
+
+.logo img{
+
+width:55px;
+
+height:55px;
+
+}
+
+/* TABLE */
+
+table{
+
+width:600px;
+
+}
+
+}

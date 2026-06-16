@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/responsive.css">
+
+    <style>
+        /* Password container layout for positioning eye icons */
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding-right: 45px;
+            box-sizing: border-box;
+        }
+
+        .toggle-password-btn {
+            position: absolute;
+            right: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            color: #00ffcc;
+            opacity: 0.7;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .toggle-password-btn:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .toggle-password-btn:focus {
+            outline: none;
+        }
+
+        .toggle-password-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Dynamic Visual Components */
+        .error-message-box {
+            color: #ff4d4d;
+            background: rgba(255, 77, 77, 0.1);
+            border: 1px solid rgba(255, 77, 77, 0.5);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .success-message-box {
+            color: #00ffcc;
+            background: rgba(0, 255, 204, 0.1);
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .otp-container-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(0, 255, 204, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .otp-inside-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .otp-inside-wrapper input {
+            flex: 1;
+        }
+
+        .verify-submit-btn {
+            background: #00ffcc;
+            color: #111;
+            border: none;
+            padding: 0 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-btn:disabled {
+            background: #444 !important;
+            color: #888 !important;
+            cursor: not-allowed !important;
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+        <form id="registerForm" method="POST" action="/register" autocomplete="off">
+            
+            {% if error %}
+            <div class="error-message-box">⚠️ {{ error }}</div>
+            {% endif %}
+
+            <div id="dynamicNotification" style="display: none;"></div>
+
+            <div class="top-area">
+                <img src="../static/images/logo.png" class="logo">
+                <div class="title-area">
+                    <h1>Create Account</h1>
+                    <p class="subtitle">Simulation Based Credit Card Fraud Detection System</p>
+                </div>
+            </div>
+
+            <div class="name-box">
+                <div class="input-box">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" placeholder="Enter First Name" required>
+                </div>
+                <div class="input-box">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" placeholder="Enter Last Name" required>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <label>Email Address</label>
+                <div class="email-box">
+                    <input type="email" id="email" name="email" placeholder="Enter Email" required>
+                    <button type="button" id="sendOtpBtn" class="verify-btn" onclick="requestEmailOTP()">Verify</button>
+                </div>
+
+                <div id="otpSectionBlock" class="otp-container-box">
+                    <label style="color: #00ffcc; font-size: 13px;">Enter 6-Digit Verification Code:</label>
+                    <div class="otp-inside-wrapper">
+                        <input type="text" id="otpInputCode" placeholder="Enter OTP" maxlength="6">
+                        <button type="button" class="verify-submit-btn" onclick="validateEmailOTP()">Confirm</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter Username" required autocomplete="off">
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input type="password" name="password" id="regPassword" placeholder="Enter Password" required autocomplete="new-password">
+                    <button type="button" class="toggle-password-btn" onclick="toggleFieldVisibility('regPassword', 'eyeIcon1')">
+                        <svg id="eyeIcon1" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <label>Confirm Password</label>
+                <div class="password-wrapper">
+                    <input type="password" name="confirm_password" id="regConfirmPassword" placeholder="Confirm Password" required autocomplete="new-password">
+                    <button type="button" class="toggle-password-btn" onclick="toggleFieldVisibility('regConfirmPassword', 'eyeIcon2')">
+                        <svg id="eyeIcon2" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="privacyPolicyCheckbox" onchange="toggleSubmitState()">
+                <span>I agree to Privacy Policy</span>
+            </div>
+
+            <button type="submit" id="finalSubmitBtn" class="register-btn" disabled>Create Account</button>
+        </form>
+
+        <div class="signin-text">
+            Already have an account? <a href="/login">Sign In</a>
+        </div>
+
+        <div class="signin-text">
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // Global system lock tracking parameters
+        let isEmailVerified = false;
+
+        const eyeOpenPath = "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z";
+        const eyeClosedPath = "M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.82l2.92 2.92c1.51-1.39 2.7-3.13 3.44-5.04-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.01-.17c0-1.66-1.34-3-3-3l-.16.02z";
+
+        /* =========================================
+        PASSWORD EYE VISIBILITY FUNCTION
+        ========================================= */
+        function toggleFieldVisibility(fieldId, iconId) {
+            const inputField = document.getElementById(fieldId);
+            const targetIcon = document.getElementById(iconId);
+            const statusType = inputField.getAttribute('type') === 'password' ? 'text' : 'password';
+            
+            inputField.setAttribute('type', statusType);
+            targetIcon.innerHTML = `<path d="${statusType === 'text' ? eyeClosedPath : eyeOpenPath}"/>`;
+        }
+
+        /* =========================================
+        NOTIFICATIONS DISPLAYER
+        ========================================= */
+        function showNotification(msg, status) {
+            const box = document.getElementById("dynamicNotification");
+            box.className = status === "success" ? "success-message-box" : "error-message-box";
+            box.innerText = msg;
+            box.style.display = "block";
+        }
+
+        /* =========================================
+        AJAX FLOW: REQUEST OTP FROM BACKEND (JSON FIX)
+        ========================================= */
+        function requestEmailOTP() {
+            let emailValue = document.getElementById("email").value;
+            if(!emailValue || !emailValue.includes('@')) {
+                showNotification("⚠️ Please enter a valid email address first.", "error");
+                return;
+            }
+
+            showNotification("Sending secure verification code...", "success");
+
+            fetch("/send_register_otp", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ email: emailValue })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === "success") {
+                    showNotification("📩 " + data.message, "success");
+                    document.getElementById("otpSectionBlock").style.display = "block";
+                    document.getElementById("email").readOnly = true; // Email lock control
+                } else {
+                    showNotification("⚠️ " + data.message, "error");
+                }
+            })
+            .catch(() => showNotification("⚠️ Connection reference error. Try again.", "error"));
+        }
+
+        /* =========================================
+        AJAX FLOW: VALIDATE INPUT OTP (JSON FIX)
+        ========================================= */
+        function validateEmailOTP() {
+            let code = document.getElementById("otpInputCode").value;
+            if(!code || code.length < 6) {
+                showNotification("⚠️ Please type the complete 6-digit code.", "error");
+                return;
+            }
+
+            fetch("/verify_register_otp", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ otp: code })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === "success") {
+                    showNotification("✅ Verification Complete! You can now register.", "success");
+                    document.getElementById("otpSectionBlock").style.display = "none";
+                    document.getElementById("sendOtpBtn").innerText = "Verified";
+                    document.getElementById("sendOtpBtn").disabled = true;
+                    isEmailVerified = true;
+                    toggleSubmitState(); // Recheck form lockdown state
+                } else {
+                    showNotification("❌ " + data.message, "error");
+                }
+            })
+            .catch(() => showNotification("⚠️ Evaluation connection failure.", "error"));
+        }
+
+        /* =========================================
+        FORM SAFETY REGULATION LOCKDOWN
+        ========================================= */
+        function toggleSubmitState() {
+            const checkboxTick = document.getElementById("privacyPolicyCheckbox").checked;
+            const submitBtn = document.getElementById("finalSubmitBtn");
+            
+            if(isEmailVerified && checkboxTick) {
+                submitBtn.removeAttribute("disabled");
+            } else {
+                submitBtn.setAttribute("disabled", "true");
+            }
+        }
+    </script>
+</body>
+</html>

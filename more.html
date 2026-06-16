@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+More Options
+</title>
+
+<link rel="stylesheet"
+href="../static/css/more.css">
+
+<link rel="stylesheet"
+href="../static/css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="more-container">
+
+<!-- TOP BUTTONS -->
+
+<div class="top-buttons">
+
+<button class="back-btn"
+onclick="goBack()">
+
+⬅ Back
+
+</button>
+
+<button class="top-logout-btn"
+onclick="logoutSystem()">
+
+Logout
+
+</button>
+
+</div>
+
+<!-- LOGO -->
+
+<img src="../static/images/logo.png"
+class="more-logo">
+
+<!-- TITLE -->
+
+<h1 class="more-title">
+
+More Options
+
+</h1>
+
+<p class="more-subtitle">
+
+Advanced Fraud Detection Tools & System Information
+
+</p>
+
+<!-- LIVE STATUS -->
+
+<div class="status-grid">
+
+<div class="status-box">
+
+<h2>
+AI Monitoring
+</h2>
+
+<p id="aiStatus">
+ACTIVE
+</p>
+
+</div>
+
+<div class="status-box">
+
+<h2>
+Fraud Alerts
+</h2>
+
+<p id="fraudCount">
+0
+</p>
+
+</div>
+
+<div class="status-box">
+
+<h2>
+Risk Score
+</h2>
+
+<p id="riskScore">
+0%
+</p>
+
+</div>
+
+</div>
+
+<!-- GRID -->
+
+<div class="more-grid">
+
+<!-- HELP -->
+
+<div class="more-box">
+
+<h2>
+Help & Support
+</h2>
+
+<p>
+Get help using the AI Fraud Detection System.
+</p>
+
+<button onclick="showDocumentation()">
+
+Documentation
+
+</button>
+
+<button onclick="contactSupport()">
+
+Contact Support
+
+</button>
+
+</div>
+
+<!-- SYSTEM LOGS -->
+
+<div class="more-box">
+
+<h2>
+System Logs
+</h2>
+
+<p>
+View recent fraud detection activities.
+</p>
+
+<button onclick="viewLogs()">
+
+View Logs
+
+</button>
+
+</div>
+
+<!-- SECURITY -->
+
+<div class="more-box">
+
+<h2>
+Security Center
+</h2>
+
+<p>
+Fraud Shield Protection is Active.
+</p>
+
+<p id="securityStatus">
+
+Card Protection Enabled
+
+</p>
+
+<button onclick="checkSecurity()">
+
+Check Security
+
+</button>
+
+</div>
+
+<!-- ABOUT -->
+
+<div class="more-box">
+
+<h2>
+AI Information
+</h2>
+
+<p>
+AI Credit Card Fraud Detection System
+</p>
+
+<p>
+Version 1.0.0
+</p>
+
+<button onclick="showVersionInfo()">
+
+Version Info
+
+</button>
+
+</div>
+
+<!-- RECENT ACTIVITY -->
+
+<div class="more-box">
+
+<h2>
+Recent Activity
+</h2>
+
+<p id="activityText">
+
+No Activity Found
+
+</p>
+
+<button onclick="openActivity()">
+
+View Activity
+
+</button>
+
+</div>
+
+<!-- LOGOUT -->
+
+<div class="more-box logout-box">
+
+<h2>
+Logout
+</h2>
+
+<p>
+Securely Logout From System
+</p>
+
+<button class="logout-more-btn"
+onclick="logoutSystem()">
+
+Logout Now
+
+</button>
+
+</div>
+
+</div>
+
+<!-- QUICK TOOLS -->
+
+<div class="extra-more-box">
+
+<h2>
+Quick Tools
+</h2>
+
+<div class="quick-tools">
+
+<button onclick="openCalculator()">
+
+Calculator
+
+</button>
+
+<button onclick="openReports()">
+
+Reports
+
+</button>
+
+<button onclick="openFraudGuide()">
+
+Fraud Guide
+
+</button>
+
+<button onclick="printSystemReport()">
+
+Print Report
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../static/js/more.js">
+
+</script>
+
+</body>
+
+</html>

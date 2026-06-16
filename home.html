@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Home Page
+</title>
+
+<link rel="stylesheet"
+href="../static/css/home.css">
+
+<link rel="stylesheet"
+href="../static/css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="home-container">
+
+<!-- TOP -->
+
+<div class="top-section">
+
+<!-- LOGO -->
+
+<img src="../static/images/logo.png"
+class="logo">
+
+<!-- BUTTONS -->
+
+<div class="top-buttons">
+
+<button class="top-btn"
+onclick="goBack()">
+
+← Back
+
+</button>
+
+<button class="top-btn"
+onclick="logoutUser()">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+<!-- TITLE -->
+
+<h1 class="home-title">
+
+AI Fraud Detection Dashboard
+
+</h1>
+
+<p class="home-subtitle">
+
+Simulation Based Credit Card Fraud Detection System
+
+</p>
+
+<!-- LIVE STATUS -->
+
+<div class="live-status">
+
+<div class="status-card">
+
+<h3>
+Total Transactions
+</h3>
+
+<p id="totalTransactions">
+0
+</p>
+
+</div>
+
+<div class="status-card">
+
+<h3>
+Fraud Alerts
+</h3>
+
+<p id="fraudAlerts">
+0
+</p>
+
+</div>
+
+<div class="status-card">
+
+<h3>
+Risk Score
+</h3>
+
+<p id="riskScore">
+0%
+</p>
+
+</div>
+
+</div>
+
+<!-- GRID -->
+
+<div class="home-grid">
+
+<!-- CARD 1 -->
+
+<div class="home-card">
+
+<h2>
+💳 Add Card
+</h2>
+
+<p>
+Securely save and manage
+credit card information.
+</p>
+
+<button class="card-btn"
+onclick="openHomePage('add_card')"
+
+Open
+
+</button>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="home-card">
+
+<h2>
+🔍 AI Detection
+</h2>
+
+<p>
+Analyze suspicious transactions
+using AI fraud detection.
+</p>
+
+<button class="card-btn"
+onclick="openHomePage('ai_fraud_detection')"
+
+Analyze
+
+</button>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="home-card">
+
+<h2>
+📊 Analytics
+</h2>
+
+<p>
+View fraud reports,
+charts and analytics.
+</p>
+
+<button class="card-btn"
+onclick="openHomePage('dashboard_analytics')">
+
+View
+
+</button>
+
+</div>
+
+<!-- CARD 4 -->
+
+<div class="home-card">
+
+<h2>
+⚠ Fraud Alerts
+</h2>
+
+<p>
+Monitor high risk fraud alerts
+and suspicious activities.
+</p>
+
+<button class="card-btn"
+onclick="openHomePage('fraud_alert')">
+
+Alerts
+
+</button>
+
+</div>
+
+<!-- CARD 5 -->
+
+<div class="home-card">
+
+<h2>
+📈 Risk Score
+</h2>
+
+<p>
+Generate transaction risk score
+using fraud probability.
+</p>
+
+<button class="card-btn"
+onclick="openHomePage('risk_score')">
+
+Generate
+
+</button>
+
+</div>
+
+<!-- CARD 6 -->
+
+<div class="home-card">
+
+<h2>
+💰 Transaction
+</h2>
+
+<p>
+Simulate credit card transactions
+for fraud monitoring.
+</p>
+
+<button class="card-btn"
+onclick="openHomePage('transaction_simulation')">
+
+Start
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../static/js/home.js">
+
+</script>
+
+</body>
+
+</html>

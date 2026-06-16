@@ -1,0 +1,533 @@
+/* =========================
+GLOBAL
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+/* =========================
+BODY
+========================= */
+
+body{
+
+background:
+linear-gradient(
+rgba(0,0,0,0.75),
+rgba(0,0,0,0.75)
+),
+url('../images/bg.jpg');
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:30px;
+}
+
+/* =========================
+MAIN CONTAINER
+========================= */
+
+.simulation-container{
+
+width:100%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* =========================
+MAIN BOX
+========================= */
+
+.simulation-box{
+
+width:760px;
+
+padding:35px;
+
+border-radius:28px;
+
+background:rgba(0,0,0,0.82);
+
+border:2px solid cyan;
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 0 30px cyan;
+
+text-align:center;
+
+color:white;
+}
+
+/* =========================
+TOP
+========================= */
+
+.simulation-top{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:flex-start;
+
+margin-bottom:20px;
+}
+
+/* =========================
+LOGO
+========================= */
+
+.simulation-logo-big{
+
+width:90px;
+
+height:90px;
+
+border-radius:18px;
+
+box-shadow:0 0 15px cyan;
+}
+
+/* =========================
+RIGHT BUTTONS
+========================= */
+
+.right-buttons{
+
+display:flex;
+
+flex-direction:column;
+
+gap:12px;
+}
+
+/* =========================
+TOP BUTTON
+========================= */
+
+.top-btn{
+
+padding:13px 28px;
+
+border:none;
+
+border-radius:14px;
+
+background:#00cfff;
+
+color:white;
+
+font-weight:bold;
+
+font-size:16px;
+
+cursor:pointer;
+
+box-shadow:0 0 15px cyan;
+
+transition:0.3s;
+}
+
+.top-btn:hover{
+
+background:cyan;
+
+transform:scale(1.05);
+
+color:black;
+}
+
+/* =========================
+TITLE
+========================= */
+
+h1{
+
+font-size:65px;
+
+color:#00e5ff;
+
+text-shadow:0 0 25px cyan;
+
+margin-top:10px;
+
+margin-bottom:12px;
+}
+
+/* =========================
+SUBTITLE
+========================= */
+
+.subtitle{
+
+font-size:22px;
+
+margin-bottom:20px;
+}
+
+/* =========================
+LIVE MONITOR
+========================= */
+
+.live-monitor{
+
+padding:15px;
+
+border-radius:15px;
+
+background:rgba(0,255,0,0.1);
+
+border:1px solid lime;
+
+color:lime;
+
+font-size:20px;
+
+font-weight:bold;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:12px;
+
+margin-bottom:25px;
+}
+
+/* =========================
+LIVE DOT
+========================= */
+
+.live-dot{
+
+width:15px;
+height:15px;
+
+border-radius:50%;
+
+background:lime;
+
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+
+0%{
+opacity:1;
+}
+
+50%{
+opacity:0.3;
+}
+
+100%{
+opacity:1;
+}
+
+}
+
+/* =========================
+RESULT BOX
+========================= */
+
+.transaction-result{
+
+padding:30px;
+
+border-radius:22px;
+
+background:rgba(255,255,255,0.08);
+
+border:2px solid rgba(0,255,255,0.35);
+
+min-height:420px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+}
+
+/* =========================
+RESULT CONTENT
+========================= */
+
+.result-box{
+
+width:100%;
+}
+
+.result-box h2{
+
+font-size:42px;
+
+margin-bottom:20px;
+
+color:cyan;
+}
+
+.result-box p{
+
+font-size:24px;
+
+margin:15px 0;
+}
+
+/* =========================
+STATUS
+========================= */
+
+.status-text{
+
+font-size:46px;
+
+font-weight:bold;
+
+margin-top:20px;
+
+margin-bottom:20px;
+}
+
+/* =========================
+BUTTON AREA
+========================= */
+
+.button-group{
+
+display:flex;
+
+justify-content:space-between;
+
+gap:15px;
+
+margin-top:30px;
+}
+
+/* =========================
+BUTTONS
+========================= */
+
+.simulate-btn,
+.clear-btn,
+.print-btn{
+
+width:33%;
+
+padding:18px;
+
+border:none;
+
+border-radius:16px;
+
+color:white;
+
+font-size:22px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:0.3s;
+}
+
+/* PREDICT */
+
+.simulate-btn{
+
+background:#00bfff;
+
+box-shadow:0 0 18px cyan;
+}
+
+.simulate-btn:hover{
+
+background:cyan;
+
+transform:scale(1.04);
+
+color:black;
+}
+
+/* PRINT */
+
+.print-btn{
+
+background:green;
+
+box-shadow:0 0 18px lime;
+}
+
+.print-btn:hover{
+
+background:lime;
+
+color:black;
+
+transform:scale(1.04);
+}
+
+/* CLEAR */
+
+.clear-btn{
+
+background:red;
+
+box-shadow:0 0 18px red;
+}
+
+.clear-btn:hover{
+
+background:darkred;
+
+transform:scale(1.04);
+}
+
+/* =========================
+LOADER
+========================= */
+
+.loading-box p{
+
+font-size:24px;
+
+margin-top:20px;
+}
+
+.loader{
+
+width:70px;
+height:70px;
+
+border:8px solid rgba(255,255,255,0.2);
+
+border-top:8px solid cyan;
+
+border-radius:50%;
+
+animation:spin 1s linear infinite;
+
+margin:auto;
+}
+
+@keyframes spin{
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+/* =========================
+PRINT
+========================= */
+
+@media print{
+
+body{
+
+background:white;
+}
+
+.top-btn,
+.button-group,
+.live-monitor{
+
+display:none;
+}
+
+.simulation-box{
+
+box-shadow:none;
+
+border:none;
+
+background:white;
+
+color:black;
+}
+
+.status-text{
+
+text-shadow:none !important;
+}
+
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:768px){
+
+.simulation-box{
+
+width:95%;
+
+padding:25px;
+}
+
+h1{
+
+font-size:42px;
+}
+
+.result-box h2{
+
+font-size:30px;
+}
+
+.result-box p{
+
+font-size:18px;
+}
+
+.button-group{
+
+flex-direction:column;
+}
+
+.simulate-btn,
+.clear-btn,
+.print-btn{
+
+width:100%;
+}
+
+.simulation-top{
+
+flex-direction:column;
+
+gap:20px;
+}
+
+.right-buttons{
+
+width:100%;
+}
+
+.top-btn{
+
+width:100%;
+}
+
+}

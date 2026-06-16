@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Transaction Simulation
+</title>
+
+<link rel="stylesheet"
+href="../static/css/simulation.css">
+
+<link rel="stylesheet"
+href="../static/css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="simulation-container">
+
+<!-- TOP -->
+
+<div class="simulation-top">
+
+<img src="../static/images/logo.png"
+class="simulation-logo-big">
+
+<button onclick="window.location.href='/home'"
+class="back-btn">
+
+← Back
+
+</button>
+
+</div>
+
+<!-- TITLE -->
+
+<h1>
+Transaction Simulation
+</h1>
+
+<p class="simulation-subtitle">
+
+Simulation Based Credit Card Fraud Detection System
+
+</p>
+
+<!-- BUTTONS -->
+
+<div class="button-group">
+
+<button onclick="generateTransaction()"
+class="simulate-btn">
+
+Generate Transaction
+
+</button>
+
+<button onclick="clearTransaction()"
+class="clear-btn">
+
+Clear
+
+</button>
+
+</div>
+
+<!-- RESULT -->
+
+<div id="transaction-result"
+class="transaction-result">
+
+<div class="result-box">
+
+<h2>
+Waiting For Transaction
+</h2>
+
+<p>
+Click Generate Transaction
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../static/js/simulation.js"></script>
+
+<script src="../static/js/simulation.js"></script>
+
+<!-- ✅ Yeh add karo -->
+<script>
+function goToAI(){
+    if(window.parent && typeof window.parent.openPage === 'function'){
+        window.parent.openPage('ai_fraud_detection');
+    } else {
+        window.location.href = "/dashboard/ai_fraud_detection";
+    }
+}
+</script>
+
+</body>
+
+</html>

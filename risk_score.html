@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Risk Score
+</title>
+
+<link rel="stylesheet"
+href="../static/css/risk_score.css">
+
+<link rel="stylesheet"
+href="../static/css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="risk-container">
+
+    <!-- TOP -->
+
+    <div class="risk-top">
+
+        <img src="../static/images/logo.png"
+        class="risk-logo">
+
+        <div class="right-buttons">
+
+            <button class="top-btn"
+            onclick="goBack()">
+
+            ← Back
+
+            </button>
+
+            <button class="top-btn"
+            onclick="logoutUser()">
+
+            Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- TITLE -->
+
+    <h1 class="risk-title">
+
+        Risk Score
+
+    </h1>
+
+    <p class="risk-subtitle">
+
+        AI Based Transaction Risk Monitoring System
+
+    </p>
+
+    <!-- RESULT -->
+
+    <div id="risk-result"
+    class="result-box">
+
+        <h2>
+            Risk Score Result
+        </h2>
+
+        <p>
+            Click Generate Risk Score
+        </p>
+
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="button-group">
+
+        <button class="generate-btn"
+        onclick="generateRiskScore()">
+
+        Generate Risk Score
+
+        </button>
+
+        <button class="print-btn"
+        onclick="printRiskReport()">
+
+        Print Report
+
+        </button>
+
+        <button class="clear-btn"
+        onclick="clearRiskScore()">
+
+        Clear
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="../static/js/risk_score.js">
+
+</script>
+
+</body>
+
+</html>

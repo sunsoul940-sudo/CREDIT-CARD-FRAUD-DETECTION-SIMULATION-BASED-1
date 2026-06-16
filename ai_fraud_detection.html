@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+AI Fraud Detection
+</title>
+
+<link rel="stylesheet"
+href="../static/css/ai_fraud_detection.css">
+
+<link rel="stylesheet"
+href="../static/css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="simulation-container">
+
+<!-- MAIN BOX -->
+
+<div class="simulation-box">
+
+<!-- TOP -->
+
+<div class="simulation-top">
+
+<!-- LOGO -->
+
+<img src="../static/images/logo.png"
+class="simulation-logo-big">
+
+<!-- BUTTONS -->
+
+<div class="right-buttons">
+
+<button onclick="goDashboard()"
+class="top-btn">
+
+← Back
+
+</button>
+
+<button onclick="logoutUser()"
+class="top-btn">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+<!-- TITLE -->
+
+<h1>
+AI Fraud Detection
+</h1>
+
+<p class="sub-text">
+
+AI Based Credit Card Fraud Analysis System
+
+</p>
+
+<!-- TIMER -->
+
+<p id="timer"
+class="timer-text">
+
+AI Auto Analyze In 30 Seconds
+
+</p>
+
+<!-- AI STATUS -->
+
+<div class="ai-live-box">
+
+<span class="live-dot"></span>
+
+Waiting For Transaction Analysis
+
+</div>
+
+<!-- RESULT -->
+
+<div id="ai-result"
+class="transaction-result">
+
+<p class="default-text">
+
+Click Analyze Fraud Button
+
+<br><br>
+
+OR Wait 30 Seconds For AI Auto Detection
+
+</p>
+
+</div>
+
+<!-- BUTTON -->
+
+<button onclick="startAnalysis()"
+class="simulate-btn">
+
+Analyze Last Transaction
+
+</button>
+
+</div>
+
+</div>
+
+<script src="../static/js/ai_fraud_detection.js"></script>
+
+</body>
+
+</html>

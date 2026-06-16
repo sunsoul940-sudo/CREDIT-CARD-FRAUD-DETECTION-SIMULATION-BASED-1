@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Fraud Prediction
+</title>
+
+<link rel="stylesheet"
+href="../static/css/fraud_prediction.css">
+
+<link rel="stylesheet"
+href="../static/css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="simulation-container">
+
+<div class="simulation-box">
+
+<!-- TOP -->
+
+<div class="simulation-top">
+
+<!-- LOGO -->
+
+<img src="../static/images/logo.png"
+class="simulation-logo-big">
+
+<!-- RIGHT BUTTONS -->
+
+<div class="right-buttons">
+
+<button onclick="goDashboard()"
+class="top-btn">
+
+← Back
+
+</button>
+
+<button onclick="logoutUser()"
+class="top-btn">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+<!-- TITLE -->
+
+<h1>
+Fraud Prediction
+</h1>
+
+<p class="subtitle">
+
+AI Final Fraud Prediction Report
+
+</p>
+
+<!-- LIVE STATUS -->
+
+<div class="live-monitor">
+
+<span class="live-dot"></span>
+
+Prediction System Active
+
+</div>
+
+<!-- RESULT -->
+
+<div id="prediction-result"
+class="transaction-result">
+
+<div class="result-box">
+
+<h2>
+Run AI Fraud Detection
+</h2>
+
+<p>
+Analyze Transaction First
+</p>
+
+</div>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="button-group">
+
+<button onclick="predictFraud()"
+class="simulate-btn">
+
+Predict Fraud
+
+</button>
+
+<button onclick="printPrediction()"
+class="print-btn">
+
+Print Report
+
+</button>
+
+<button onclick="clearPrediction()"
+class="clear-btn">
+
+Clear
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../static/js/fraud_prediction.js"></script>
+
+</body>
+
+</html>

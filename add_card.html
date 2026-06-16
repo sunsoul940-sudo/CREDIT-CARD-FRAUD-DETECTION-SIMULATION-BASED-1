@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Card Details</title>
+    <link rel="stylesheet" href="../static/css/add_card.css">
+    <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body onload="showSavedCards()"> 
+    
+    <div class="card-box">
+        <div class="top-header">
+            <img src="../static/images/logo.png" class="small-logo">
+            <button type="button" onclick="focusForm(event)" class="add-card-btn">Add New Card</button>
+        </div>
+
+        <p class="system-title">Simulation Based Credit Card Fraud Detection System</p>
+
+        <label>Card Holder Name</label>
+        <input type="text" id="holder" placeholder="Enter Card Holder Name">
+
+        <label>Card Number</label>
+        <input type="text" 
+               id="number" 
+               placeholder="XXXX XXXX XXXX XXXX" 
+               maxlength="16" 
+               oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+
+        <div class="row">
+            <div class="input-group">
+                <label>Expiry Date</label>
+                <input type="month" id="expiry">
+            </div>
+            <div class="input-group">
+                <label>CVV</label>
+                <input type="password" 
+                       id="cvv" 
+                       placeholder="***" 
+                       maxlength="4" 
+                       oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button onclick="saveCard()" class="save-btn">Save Card Details</button>
+            <button onclick="clearCard()" class="clear-btn">Clear</button>
+        </div>
+
+        <div class="saved-cards">
+            <h2>Saved Cards</h2>
+            <div id="savedCardsList">
+                <p>No Card Saved</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/add_card.js"></script>
+</body>
+</html>
